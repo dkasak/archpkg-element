@@ -3,16 +3,28 @@
 # Contributor: Luca Weiss <luca (at) z3ntu (dot) xyz>
 # Contributor: Julian Schacher <jspp@posteo.net>
 
-_electron=electron31
+_electron=electron32
 pkgbase=element.io
 pkgname=(element-web element-desktop)
 pkgver=1.11.80
-pkgrel=1
+pkgrel=2
 pkgdesc="Glossy Matrix collaboration client — "
 arch=(x86_64)
 url="https://element.io"
 license=(Apache)
-makedepends=(npm git yarn python rust tcl ${_electron} nodejs libxcrypt-compat python-setuptools)
+makedepends=(
+  ${_electron}
+  git
+  jq
+  libxcrypt-compat
+  nodejs
+  npm
+  python
+  python-setuptools
+  rust
+  tcl
+  yarn
+)
 _url="https://github.com/vector-im/element"
 source=(element-web-${pkgver}.tar.gz::${_url}-web/archive/v${pkgver}.tar.gz
         element-web-${pkgver}.tar.gz.asc::${_url}-web/releases/download/v${pkgver}/v${pkgver}.tar.gz.asc
@@ -31,6 +43,15 @@ sha256sums=('76e52fb9874fb5662e74ee1a978d0756efcd77d52fdb055b4b6bc9be51ab7698'
 validpgpkeys=(712BFBEE92DCA45252DB17D7C7BE97EFA179B100) # Element Releases <releases@riot.im>
 
 prepare() {
+  # Find out which major release of electron this version of element-desktop requires
+  _electron_major=$(jq --raw-output '.devDependencies.electron' < "${srcdir}/element-desktop-${pkgver}/package.json" | sed 's/^[~^]\?\([0-9]\+\)\(\.[0-9]\+\)*$/\1/')
+
+  # Check if we depend on the correct electron version
+  if [ "${_electron}" != "electron${_electron_major}" ] ; then
+    echo "Error: Incorrect electron version detected. Please change the value of \"_electron\" from \"${_electron}\" to \"electron${_electron_major}\"."
+    return 1
+  fi
+
   # Specify electron version in launcher
   sed -i "s|@ELECTRON@|${_electron}|" element-desktop.sh
 
