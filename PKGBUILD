@@ -6,8 +6,8 @@
 _electron=electron32
 pkgbase=element.io
 pkgname=(element-web element-desktop)
-pkgver=1.11.80
-pkgrel=2
+pkgver=1.11.81
+pkgrel=1
 pkgdesc="Glossy Matrix collaboration client — "
 arch=(x86_64)
 url="https://element.io"
@@ -33,9 +33,9 @@ source=(element-web-${pkgver}.tar.gz::${_url}-web/archive/v${pkgver}.tar.gz
         autolaunch.patch
         io.element.Element.desktop
         element-desktop.sh)
-sha256sums=('76e52fb9874fb5662e74ee1a978d0756efcd77d52fdb055b4b6bc9be51ab7698'
+sha256sums=('5566878582994344f752086a616a5316948149f2a3367c7ac818567c75ff2191'
             'SKIP'
-            '6c737e95ce34ef07f5c69f82b86234daa79a1b26caa662d327fdde81ceb0117e'
+            '762463f507e042cf4c3ac01d58e6d7c575cbb160f74c46a264a2246dc8a672e9'
             'SKIP'
             '268485f35103d00a89be7f5c84703e3d393350c71f4f90932f7bcb5ea2fd094f'
             '0103f28a32fe31f698836516783c1c70a76a0117b5df7fd0af5c422c224220f9'
