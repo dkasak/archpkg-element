@@ -7,7 +7,7 @@ _electron=electron34
 pkgbase=element.io
 pkgname=(element-web element-desktop)
 pkgver=1.11.92
-pkgrel=1
+pkgrel=2
 pkgdesc="Glossy Matrix collaboration client — "
 arch=(x86_64)
 url="https://element.io"
@@ -17,7 +17,7 @@ makedepends=(
   git
   jq
   libxcrypt-compat
-  nodejs
+  nodejs-lts-jod
   npm
   python
   python-setuptools
