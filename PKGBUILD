@@ -17,7 +17,7 @@ makedepends=(
   git
   jq
   libxcrypt-compat
-  nodejs-lts-jod
+  nodejs
   npm
   python
   python-setuptools
