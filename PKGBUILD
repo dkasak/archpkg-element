@@ -25,7 +25,7 @@ makedepends=(
   tcl
   yarn
 )
-_url="https://github.com/vector-im/element"
+_url="https://github.com/element-hq/element"
 source=(element-web-${pkgver}.tar.gz::${_url}-web/archive/v${pkgver}.tar.gz
         element-web-${pkgver}.tar.gz.asc::${_url}-web/releases/download/v${pkgver}/v${pkgver}.tar.gz.asc
         element-desktop-${pkgver}.tar.gz::${_url}-desktop/archive/v${pkgver}.tar.gz
