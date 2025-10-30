@@ -6,7 +6,7 @@
 _electron=electron38
 pkgbase=element.io
 pkgname=(element-web element-desktop)
-pkgver=1.12.1
+pkgver=1.12.2
 pkgrel=1
 pkgdesc="Glossy Matrix collaboration client — "
 arch=(x86_64)
@@ -28,12 +28,10 @@ makedepends=(
 _url="https://github.com/element-hq/element"
 source=(git+https://github.com/element-hq/element-desktop.git#tag=v${pkgver}?signed
         git+https://github.com/element-hq/element-web.git#tag=v${pkgver}?signed
-        autolaunch.patch
         io.element.Element.desktop
         element-desktop.sh)
-sha256sums=('b363b509dad665dd219515993671a77c98c4a61cf36a60822844a903c4cb7658'
-            'c3ea695c0efa32131c2d26d0b33aa84f01c4a9ae6c93265b9d0a75cd62dc3201'
-            '268485f35103d00a89be7f5c84703e3d393350c71f4f90932f7bcb5ea2fd094f'
+sha256sums=('989c76f2afe3196d0b5c4504d5211892570bdffe08b28694bae1cfb0faaec7dc'
+            'cdf6c1c70484262100ff9ee6a8a1c99dc934af1b87f2261719dca567c0a42693'
             '16a21cd4ad144641e0f4cbe18ed1b665565ed6f3f3e67d5bccba2806491674a9'
             'c1bd9ace215e3ec9af14d7f28b163fc8c8b42e23a2cf04ce6f4ce2fcc465feba')
 validpgpkeys=(712BFBEE92DCA45252DB17D7C7BE97EFA179B100) # Element Releases <releases@riot.im>
@@ -55,7 +53,6 @@ prepare() {
   yarn install --no-fund
 
   cd ../element-desktop
-  patch -p1 < ../autolaunch.patch
   sed -i 's|"target": "deb"|"target": "dir"|' package.json
   sed -i 's|"https://packages.element.io/desktop/update/"|null|' element.io/release/config.json
   yarn install --no-fund
