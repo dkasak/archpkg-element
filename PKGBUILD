@@ -6,7 +6,7 @@
 _electron=electron38
 pkgbase=element.io
 pkgname=(element-web element-desktop)
-pkgver=1.12.2
+pkgver=1.12.3
 pkgrel=1
 pkgdesc="Glossy Matrix collaboration client — "
 arch=(x86_64)
@@ -30,8 +30,8 @@ source=(git+https://github.com/element-hq/element-desktop.git#tag=v${pkgver}?sig
         git+https://github.com/element-hq/element-web.git#tag=v${pkgver}?signed
         io.element.Element.desktop
         element-desktop.sh)
-sha256sums=('989c76f2afe3196d0b5c4504d5211892570bdffe08b28694bae1cfb0faaec7dc'
-            'cdf6c1c70484262100ff9ee6a8a1c99dc934af1b87f2261719dca567c0a42693'
+sha256sums=('add2e9de2ccc02fcabf2b92fdd1d64382c825d39fc36894f459acd94a51ac0df'
+            '44c86478707798492afbf1e8055ad9ab7c75c647a21d73d258cc5a70051c3bd5'
             '16a21cd4ad144641e0f4cbe18ed1b665565ed6f3f3e67d5bccba2806491674a9'
             'c1bd9ace215e3ec9af14d7f28b163fc8c8b42e23a2cf04ce6f4ce2fcc465feba')
 validpgpkeys=(712BFBEE92DCA45252DB17D7C7BE97EFA179B100) # Element Releases <releases@riot.im>
