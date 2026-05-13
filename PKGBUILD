@@ -97,7 +97,7 @@ package_element-desktop() {
   install -d "${pkgdir}"{/usr/lib/element/,/etc/webapps/element}
 
   # Install the app content, replace the webapp with a symlink to the system package
-  cp -r dist/linux-unpacked/resources/* "${pkgdir}"/usr/lib/element/
+  cp -r dist/linux-*/resources/* "${pkgdir}"/usr/lib/element/
   ln -s /usr/share/webapps/element "${pkgdir}"/usr/lib/element/webapp
 
   # Config file
