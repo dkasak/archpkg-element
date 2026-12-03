@@ -3,10 +3,10 @@
 # Contributor: Luca Weiss <luca (at) z3ntu (dot) xyz>
 # Contributor: Julian Schacher <jspp@posteo.net>
 
-_electron=electron43
+_electron=electron44
 pkgbase=element.io
 pkgname=(element-web element-desktop)
-pkgver=1.12.25
+pkgver=1.12.36
 pkgrel=1
 pkgdesc="Glossy Matrix collaboration client — "
 arch=(x86_64)
@@ -16,22 +16,16 @@ makedepends=(
   ${_electron}
   git
   jq
-  libxcrypt-compat
   nodejs
-  npm
   python
-  python-setuptools
-  rust
-  tcl
   pnpm
-  yarn
 )
 _url="https://github.com/element-hq/element"
 source=(git+https://github.com/element-hq/element-web.git#tag=v${pkgver}?signed
         io.element.Element.desktop
         element-desktop.sh
         autolaunch.patch)
-sha256sums=('8e6f950633ac83e2141601545c5f9d14d0acecf6c7956e442507540cf499277b'
+sha256sums=('a408d5f635328549ee16fc723cc249e0ceb2756a9e67125e385641ce651c2c92'
             '16a21cd4ad144641e0f4cbe18ed1b665565ed6f3f3e67d5bccba2806491674a9'
             '324c80ee48cb6bcf048874c833e5cd8f36ee2a0e848d4eb70dcf751352452bee'
             '978a6bd3becc6dbd0886a8d1b2a3b6b247c1f5867465bfebfcb7374dca79ed79')
@@ -51,26 +45,22 @@ prepare() {
   sed -i "s|@ELECTRON@|${_electron}|" element-desktop.sh
 
   cd element-web
-  patch -p1 < "${srcdir}/autolaunch.patch"
-  sed -e 's|"error"|"warn"|' -i package.json
   pnpm install
+  patch -p1 < "${srcdir}/autolaunch.patch"
 
   cd apps/desktop
   sed -i 's/target: \["tar.gz", "deb"\]/target: ["dir"]/' electron-builder.ts
   sed -i 's|"https://packages.element.io/desktop/update/"|null|' element.io/release/config.json
-  pnpm install
 }
 
 build() {
-  export NODE_OPTIONS=--openssl-legacy-provider
   cd element-web/apps/web
   VERSION=${pkgver} pnpm run build
 
   cd ../desktop
-  export SQLCIPHER_BUNDLED=1
-  export CFLAGS+=" -ffat-lto-objects"
-  pnpm run build:native
-  pnpm run build --publish never
+  cp -r ../web/webapp ./webapp
+  pnpm run asar-webapp
+  pnpm run build --publish never --linux --dir
 }
 
 package_element-web() {
@@ -99,6 +89,7 @@ package_element-desktop() {
 
   # Install the app content, replace the webapp with a symlink to the system package
   cp -r dist/linux-*/resources/* "${pkgdir}"/usr/lib/element/
+  rm "${pkgdir}"/usr/lib/element/webapp.asar
   ln -s /usr/share/webapps/element "${pkgdir}"/usr/lib/element/webapp
 
   # Config file
